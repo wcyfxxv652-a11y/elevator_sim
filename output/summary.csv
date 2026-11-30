@@ -1,8 +1,8 @@
 ,value
 passengers,3141.0
 delivered,3141.0
-mean wait (s),308.9990448901624
-95th pct wait (s),1754.0
-max wait (s),1963.0
-mean ride (s),72.60171919770774
-mean journey (s),381.6007640878701
+mean wait (s),211.30786373766315
+95th pct wait (s),1126.0
+max wait (s),1264.0
+mean ride (s),73.34288443170965
+mean journey (s),284.65074816937283
