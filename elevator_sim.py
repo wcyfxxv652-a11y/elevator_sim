@@ -73,7 +73,7 @@ class Simulation:
         p["ride"], p["journey"] = p["alight"] - p["board"], p["alight"] - p["arrival"]
         return p, pd.DataFrame(trace, columns=["t", "car", "position", "load"])
 
-def animate(pax, trace, floors, elevators, minutes=15, speed=4):
+def animate(pax, trace, floors, elevators, minutes=15, speed=1, interval=100):  # sim seconds per frame, ms per frame
     """Animate the busiest `minutes` of the day: cars move between floors, waiting counts per floor."""
     t0 = int(np.bincount(pax["arrival"] // (minutes * 60)).argmax()) * minutes * 60
     pos, load = (trace[(trace["t"] >= t0) & (trace["t"] < t0 + minutes * 60)].pivot(index="t", columns="car", values=v) for v in ("position", "load"))
@@ -94,7 +94,7 @@ def animate(pax, trace, floors, elevators, minutes=15, speed=4):
         ups, downs = (np.bincount(origin[waiting & m].astype(int), minlength=floors) for m in (up, ~up))
         for f in range(floors): waits[f].set_text(f"{ups[f] or '·'}  /  {downs[f] or '·'}")
         ax.set_title(f"{CLOCK0 + pd.to_timedelta(t, unit='s'):%H:%M:%S}   (number in car = passengers aboard)")
-    anim = FuncAnimation(fig, update, frames=pos.index[::speed], interval=50)  # keep a reference while showing
+    anim = FuncAnimation(fig, update, frames=pos.index[::speed], interval=interval)  # keep a reference while showing
     plt.show()
 if __name__ == "__main__":
     floors, elevators = max(2, int(input("Number of floors: "))), max(1, int(input("Number of elevators: ")))
