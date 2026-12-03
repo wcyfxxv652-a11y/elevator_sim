@@ -1,0 +1,32 @@
+{
+  "simulation": {
+    "floors": 10,
+    "cars": 1,
+    "capacity": 8,
+    "floor_travel_time": 2.0,
+    "door_open_time": 2.0,
+    "door_close_time": 2.0,
+    "door_hold_time": 4.0,
+    "boarding_time": 1.0,
+    "time_step": 0.1,
+    "strategy": "scan",
+    "traffic_profile": "uniform",
+    "arrival_rate": 2.0,
+    "duration": 3600,
+    "drain_limit": 1800,
+    "seed": 42,
+    "door_alarm_time": 15.0,
+    "starvation_limit": 300.0
+  },
+  "experiment": {
+    "runs": 30,
+    "duration": 3600,
+    "time_step": 0.5,
+    "strategies": ["fcfs", "nearest", "scan"],
+    "profiles": ["uniform", "up_peak", "down_peak"],
+    "scenarios": [
+      {"cars": 1, "arrival_rate": 2.0},
+      {"cars": 3, "arrival_rate": 6.0}
+    ]
+  }
+}
