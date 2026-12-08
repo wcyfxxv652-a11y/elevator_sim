@@ -2,6 +2,18 @@
 
 **Group 04 · ET80363 Python Programming · Year 2 Electronics and Telecommunication Engineering**
 
+![The live simulator: three cars, the landing display, live performance figures and the door safety tests](docs/gui_three_cars.png)
+
+*The live simulator window: three cars running SCAN/LOOK, the landing display for floor 5, and a door-blocked safety test on car A.*
+
+## Video walkthrough
+
+A 5-minute video explaining step by step how our code runs, from `python main.py` to the final performance report. Click the picture to watch it.
+
+[![Watch the video walkthrough](docs/video_thumbnail.png)](docs/elevator_sim_walkthrough.mp4)
+
+[Download or watch the video (MP4, 17 MB)](docs/elevator_sim_walkthrough.mp4)
+
 This is a 100% Python simulator of a multi-floor elevator system. You can watch the cars move in real time, test door safety and compare control strategies without any physical equipment.
 
 **Main idea.** Today's landing displays only tell you which floor the elevator is on. This simulator adds a **landing display** that also shows, for every car:
@@ -96,7 +108,7 @@ elevator-simulation/
 │   ├── report.py           Matplotlib charts                                         [Report]
 │   └── gui.py              Tkinter live animation + landing display                  [GUI]
 ├── tests/                  pytest: 50 tests
-├── docs/                   screenshots of the window
+├── docs/                   screenshots of the window and the video walkthrough
 └── results/                generated CSV files and charts
 ```
 
