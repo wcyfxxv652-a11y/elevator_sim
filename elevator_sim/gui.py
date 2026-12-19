@@ -22,20 +22,20 @@ from .models import Direction
 from .simulation import Simulation
 
 # ---- colours -------------------------------------------------------------
-BG = "#f4f5f7"
-SHAFT = "#e3e6ea"
-LINE = "#c9ced6"
-TEXT = "#191919"
-MUTED = "#666666"
-DOOR = "#8a94a3"
-CAR_INSIDE = "#fff6d8"
-LAMP_OFF = "#d3d7de"
-LAMP_ON = "#f2a600"
-UP_COLOR = "#257de0"
-DOWN_COLOR = "#f47230"
-SELECTED = "#e5effb"
-GOOD, WARNING, CRITICAL = "#0aac23", "#fbb315", "#dc3c3d"
-LED_BG, LED, LED_DIM = "#121212", "#ffb000", "#8a6a1c"
+BG = "#eef2f7"          # window background – soft blue-grey
+SHAFT = "#dbe4f0"       # elevator shaft
+LINE = "#b8c4d6"        # floor lines and borders
+TEXT = "#1e293b"        # main text – dark navy
+MUTED = "#64748b"       # labels and hints – slate grey
+DOOR = "#475569"        # car doors – steel grey
+CAR_INSIDE = "#e0f2fe"  # inside of car – light sky blue
+LAMP_OFF = "#cbd5e1"    # hall-call lamp off
+LAMP_ON = "#f59e0b"     # hall-call lamp on – amber
+UP_COLOR = "#2563eb"    # going up – royal blue
+DOWN_COLOR = "#e11d48"  # going down – rose red
+SELECTED = "#dbeafe"    # highlighted floor
+GOOD, WARNING, CRITICAL = "#16a34a", "#f59e0b", "#dc2626"   # load: green / amber / red
+LED_BG, LED, LED_DIM = "#0b1220", "#22d3ee", "#0e7490"      # landing display: cyan on dark navy
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 
