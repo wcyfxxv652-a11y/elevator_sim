@@ -7,6 +7,7 @@ three strategies are compared on exactly the same passengers (paired runs).
 from __future__ import annotations
 
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +20,21 @@ KEY_METRICS = ["avg_wait", "p95_wait", "max_wait", "avg_journey", "distance",
                "stops", "reversals", "utilisation", "avg_occupancy", "left_behind",
                "door_reopens", "safety_violations"]
 GROUP = ["cars", "arrival_rate", "profile", "strategy"]
+
+
+def apply_overrides(exp: ExperimentConfig, *, strategy=None, profile=None, cars=None,
+                    arrival_rate=None, duration=None, default_rate: float = 2.0) -> ExperimentConfig:
+    """Narrow the study to the options given on the command line (None = not given)."""
+    scenarios = exp.scenarios
+    if cars is not None:      # keep the matching set-up, or make one for this many cars
+        scenarios = ([s for s in scenarios if s.get("cars") == cars]
+                     or [{"cars": cars, "arrival_rate": default_rate}])
+    if arrival_rate is not None:
+        scenarios = [{**s, "arrival_rate": arrival_rate} for s in scenarios]
+    return replace(exp, scenarios=scenarios,
+                   strategies=[strategy] if strategy else exp.strategies,
+                   profiles=[profile] if profile else exp.profiles,
+                   duration=exp.duration if duration is None else duration)
 
 
 def run_experiment(base: SimConfig, exp: ExperimentConfig, progress=print):
@@ -92,6 +108,8 @@ def paired_comparison(runs: pd.DataFrame, better: str = "scan", worse: str = "fc
             "wins": int((diff > 0).sum()),
             "runs": len(diff),
         })
+    if not out:     # only one of the two strategies was run
+        return pd.DataFrame()
     return _in_natural_order(pd.DataFrame(out))
 
 

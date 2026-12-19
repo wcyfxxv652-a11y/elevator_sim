@@ -6,8 +6,9 @@ import pytest
 import simpy
 
 from elevator_sim.building import Building
-from elevator_sim.config import SimConfig, load_config
+from elevator_sim.config import ExperimentConfig, SimConfig, load_config
 from elevator_sim.controllers import make_controller
+from elevator_sim.experiment import apply_overrides, paired_comparison, run_experiment
 from elevator_sim.models import ElevatorState, Passenger
 from elevator_sim.safety import SafetyMonitor
 from elevator_sim.traffic import TrafficGenerator
@@ -69,6 +70,29 @@ def test_config_file_is_read_and_typos_are_reported(tmp_path):
     bad.write_text(json.dumps({"simulation": {"flors": 15}}))
     with pytest.raises(ValueError, match="flors"):
         load_config(bad)
+
+
+def test_named_config_file_must_exist(tmp_path):
+    with pytest.raises(ValueError, match="not found"):
+        load_config(tmp_path / "wrong-name.json")
+
+
+def test_experiment_uses_command_line_options():
+    exp = ExperimentConfig(runs=1)
+    assert apply_overrides(exp) == exp
+    one = apply_overrides(exp, strategy="scan", profile="up_peak", cars=3, duration=120)
+    assert (one.strategies, one.profiles, one.duration) == (["scan"], ["up_peak"], 120)
+    assert one.scenarios == [{"cars": 3, "arrival_rate": 6.0}]
+    assert apply_overrides(exp, cars=2, arrival_rate=4).scenarios == [
+        {"cars": 2, "arrival_rate": 4}]
+    assert [s["arrival_rate"] for s in apply_overrides(exp, arrival_rate=4).scenarios] == [4, 4]
+
+
+def test_comparison_is_empty_when_only_one_strategy_ran():
+    exp = apply_overrides(ExperimentConfig(runs=1), strategy="scan", profile="uniform",
+                          cars=1, duration=120)
+    runs, _ = run_experiment(SimConfig(), exp, progress=None)
+    assert len(runs) == 1 and paired_comparison(runs).empty
 
 
 def test_project_config_file_is_valid():

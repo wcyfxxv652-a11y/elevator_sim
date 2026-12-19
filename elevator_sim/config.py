@@ -109,7 +109,10 @@ def _build(cls, data: dict, section: str):
 
 
 def load_config(path: str | Path | None = None) -> tuple[SimConfig, ExperimentConfig]:
-    """Read config.json. Missing file or missing keys fall back to defaults."""
+    """Read config.json. Missing keys, or a missing default file, fall back to
+    defaults. A file the user asked for by name must exist."""
+    if path and not Path(path).is_file():
+        raise ValueError(f"Config file not found: {path}")
     path = Path(path) if path else DEFAULT_CONFIG_FILE
     if not path.exists():
         return SimConfig().validate(), ExperimentConfig()

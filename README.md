@@ -52,9 +52,9 @@ This is a 100% Python simulator of a multi-floor elevator system. You can watch 
 | `python main.py compare --profile down_peak` | Runs all three strategies on the **same** passengers and prints a side-by-side table. |
 | `python main.py experiment` | Runs the full study: 30 seeded runs × 3 strategies × 3 traffic profiles × 2 buildings (540 runs, about 30 s). It writes CSV files and charts to `results/`. |
 | `python main.py experiment --quick` | Runs a shorter version of the study as a quick check. |
-| `pytest` | Runs the 50 automated tests. |
+| `pytest` | Runs the 53 automated tests. |
 
-These options work with every command: `--strategy {fcfs,nearest,scan}`, `--profile {uniform,up_peak,down_peak}`, `--floors`, `--cars`, `--capacity`, `--rate` (passengers per minute), `--duration` (seconds), `--seed`, `--config file.json`.
+These options work with every command: `--strategy {fcfs,nearest,scan}`, `--profile {uniform,up_peak,down_peak}`, `--floors`, `--cars`, `--capacity`, `--rate` (passengers per minute), `--duration` (seconds), `--seed`, `--config file.json`. With `experiment`, they narrow the study: for example, `--strategy scan --cars 3` runs only that strategy and building.
 
 ## 3. Using the live simulator
 
@@ -65,7 +65,7 @@ Screenshots of the window are in `docs/`:
 
 | Area | What it shows |
 |---|---|
-| **Building** (left) | One shaft per car, drawn to scale. The door leaves slide open and closed. Each car shows `people/capacity`, and its outline turns green (space), amber (almost full) or red (FULL). Hall buttons ▲▼ light up when pressed. Waiting people are dots: **blue = going up, orange = going down**. Click a floor to select it. |
+| **Building** (left) | One shaft per car, drawn to scale. The door leaves slide open and closed. Each car shows `people/capacity`, and its outline turns green (space), amber (almost full) or red (FULL). Hall buttons ▲▼ light up when pressed. Waiting people are dots: **blue = going up, red = going down**. Click a floor to select it. |
 | **Landing display** | What a person standing on the chosen floor sees. For each car it shows the direction, current floor, people on board, free spaces or FULL, and the arrival status (`≈ 12 s`, `arriving`, `HERE - OPEN`, `LEAVING`, `next trip` if full). |
 | **Car status** | A live table of each car's state-machine state, door position, distance travelled and stops. |
 | **Live performance** | Waiting and journey times, utilisation, people left behind, door re-openings, door alarms, and **safety violations** (should always read `0 ✔`). |
@@ -83,7 +83,7 @@ The speed slider runs from ×0.5 to ×30. *Random passengers* switches the rando
 2. **Capacity:** untick *Random passengers*. Under *Add passengers*, enter **From 0 to 7, 12 people** and click *Add*. The car takes 8 and shows **FULL** in red. The landing display on floor 0 shows `FULL`, and the log says *"4 person(s) left at floor 0 for the next trip"*.
 3. **Door safety:** while a car has its doors open, click **Block 5 s**. The car stays put and shows *BLOCKED*. Then click **Block 20 s**: after 15 s the log shows *ALARM*. The car never moves with an open door, and the *Safety violations* counter stays at 0.
 4. **Strategies:** set Cars = 3 and Strategy = FCFS, then restart. Then switch to SCAN/LOOK and compare the live figures.
-5. **Evidence:** show `results/comparison_3_cars.png` and the `pytest` output (50 passed).
+5. **Evidence:** show `results/comparison_3_cars.png` and the `pytest` output (53 passed).
 
 ## 4. Project structure
 
@@ -107,7 +107,7 @@ elevator-simulation/
 │   ├── experiment.py       30-seed batch runs, Pandas summary, paired comparison
 │   ├── report.py           Matplotlib charts                                         [Report]
 │   └── gui.py              Tkinter live animation + landing display                  [GUI]
-├── tests/                  pytest: 50 tests
+├── tests/                  pytest: 53 tests
 ├── docs/                   screenshots of the window and the video walkthrough
 └── results/                generated CSV files and charts
 ```
@@ -181,7 +181,7 @@ Two SimPy processes run side by side:
 
 ## 6. Testing (proposal 4.3)
 
-Run `pytest`. All **50 tests** pass.
+Run `pytest`. All **53 tests** pass.
 
 | Proposal requirement | Tests |
 |---|---|

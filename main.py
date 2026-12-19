@@ -118,8 +118,8 @@ def cmd_demo(args):
 
 
 def cmd_experiment(args):
-    from elevator_sim.experiment import (format_table, paired_comparison, run_experiment,
-                                         save_results, summarise)
+    from elevator_sim.experiment import (apply_overrides, format_table, paired_comparison,
+                                         run_experiment, save_results, summarise)
     from elevator_sim.report import make_all_charts, movement_chart
 
     cfg, exp = _config(args)
@@ -127,6 +127,9 @@ def cmd_experiment(args):
         exp.runs = args.runs
     if args.quick:
         exp.runs, exp.duration = 5, 1200.0
+    exp = apply_overrides(exp, strategy=args.strategy, profile=args.traffic_profile,
+                          cars=args.cars, arrival_rate=args.arrival_rate,
+                          duration=args.duration, default_rate=cfg.arrival_rate)
     out = Path(args.out) if args.out else RESULTS
     n = len(exp.scenarios) * len(exp.profiles) * len(exp.strategies) * exp.runs
     print(f"Running {n} simulations ({exp.runs} seeds x {len(exp.strategies)} strategies x "
@@ -137,7 +140,8 @@ def cmd_experiment(args):
     save_results(runs, summary, comparison, out)
     print(format_table(summary))
 
-    print("\nSCAN/LOOK vs FCFS on identical traffic (average waiting time):")
+    if not comparison.empty:
+        print("\nSCAN/LOOK vs FCFS on identical traffic (average waiting time):")
     for _, r in comparison.iterrows():
         print(f"  {r.cars} car(s) {PROFILE_NAMES[r.profile]:<22} "
               f"{r.improvement_pct:5.1f}% shorter "
